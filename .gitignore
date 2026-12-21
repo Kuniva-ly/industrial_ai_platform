@@ -1,0 +1,12 @@
+# Secrets
+.env
+
+# Données (jamais dans Git)
+data/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
