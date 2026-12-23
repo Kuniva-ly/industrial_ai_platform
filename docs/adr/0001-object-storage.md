@@ -1,7 +1,7 @@
 # ADR 0001 : choix du stockage objet
 
 **Date** : 2026-12-21
-**Statut** : accepté, à valider par un test d'intégration
+**Statut** : accepté, lecture et écriture S3 validées par un test d'intégration
 
 ## Contexte
 Le data lake a besoin d'un stockage auto-hébergé compatible S3.
