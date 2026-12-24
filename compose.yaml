@@ -32,6 +32,7 @@ services:
       S3_BUCKET: bronze
     ports:
       - "127.0.0.1:8333:8333"
+      - "127.0.0.1:8888:8888"
     volumes:
       - object_data:/data
     healthcheck:
