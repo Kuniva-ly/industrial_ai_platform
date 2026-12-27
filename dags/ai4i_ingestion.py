@@ -1,9 +1,9 @@
-"""DAG d'ingestion du dataset AI4I vers Bronze."""
+"""DAG AI4I : ingestion vers Bronze, puis transformation vers Silver."""
 
 from airflow.sdk import dag, task
 
 
-@dag(schedule=None, catchup=False, tags=["bronze"])
+@dag(schedule=None, catchup=False, tags=["bronze", "silver"])
 def ai4i_ingestion():
     @task(retries=2)
     def ingest() -> None:
@@ -11,7 +11,13 @@ def ai4i_ingestion():
 
         main()
 
-    ingest()
+    @task(retries=2)
+    def build_silver() -> None:
+        from industrial_ai.processing.silver import main
+
+        main()
+
+    ingest() >> build_silver()
 
 
 ai4i_ingestion()
