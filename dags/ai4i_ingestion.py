@@ -17,7 +17,14 @@ def ai4i_ingestion():
 
         main()
 
-    ingest() >> build_silver()
+
+    @task(retries=2)
+    def build_gold() -> None:
+        from industrial_ai.processing.gold import main
+
+        main()
+
+    ingest() >> build_silver() >> build_gold()
 
 
 ai4i_ingestion()
